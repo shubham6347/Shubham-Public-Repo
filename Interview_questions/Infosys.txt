@@ -1,0 +1,103 @@
+[19:05, 22/2/2025] Shubham Patil: Infosys Interview Questions - Round 1: Answers*
+
+1. *Introduce yourself*  
+   "I’m a DevOps engineer with X years of experience, skilled in CI/CD, cloud platforms, and tools like Docker, Kubernetes, Git, and Terraform. I’ve automated deployment pipelines and managed cloud infrastructure, ensuring scalability and reliability. I hold a degree/certification in [relevant field] and enjoy solving infrastructure challenges."
+
+2. *Git Commands Used Daily*  
+   - git clone [url]  
+   - git add [file], git commit -m "message", git push  
+   - git pull, git checkout -b [branch], git merge  
+   - git status, git log, git diff  
+
+3. *Sample Dockerfile*  
+   dockerfile
+   FROM node:14
+   WORKDIR /app
+   COPY package*.json ./
+   RUN npm install
+   COPY . .
+   EXPOSE 3000
+   CMD ["node", "app.js"]
+   
+
+4. *Sample Terraform Resource File*  
+   hcl
+   provider "aws" {
+     region = "us-east-1"
+   }
+   resource "aws_instance" "web" {
+     ami           = "ami-123456"
+     instance_type = "t2.micro"
+   }
+   
+
+5. *Git Rebase vs. Merge*  
+   - *Rebase*: Rewrites commit history to create a linear timeline (cleaner history).  
+   - *Merge*: Combines branches, preserving commit history (creates a merge commit).  
+
+6. *CMD vs. ENTRYPOINT*  
+   - CMD: Default command/args (can be overridden).  
+   - ENTRYPOINT: Main command (args appended).  
+   Example:  
+   ENTRYPOINT ["echo"] + CMD ["Hello"] → Outputs Hello.
+
+7. *Prometheus & Grafana*  
+   - *Prometheus*: Open-source monitoring tool collecting time-series metrics (e.g., CPU, memory).  
+   - *Grafana*: Visualization tool that creates dashboards using Prometheus (or other) data sources.  
+
+8. *Pod.yaml Fails: Approach*  
+   - Run kubectl logs <pod-name> for errors.  
+   - Use kubectl describe pod <pod-name> to check events (e.g., ImagePullError).  
+   - Validate YAML syntax and resource limits.  
+
+9. *Blue-Green Deployment*  
+   - Deploy new version (green) alongside old (blue).  
+   - Route traffic to green after testing. Roll back to blue if issues arise.  
+
+10. *Kubernetes Architecture*  
+    - *Control Plane (Master)*:  
+      - API Server: Manages cluster operations.  
+      - Scheduler: Assigns pods to nodes.  
+      - Controller Manager: Monitors cluster state.  
+      - etcd: Key-value store for cluster data.  
+    - *Worker Nodes*:  
+      - Kubelet: Ensures pod health.  
+      - Kube-proxy: Manages networking.  
+
+11. *Kubernetes Commands*  
+    - kubectl get pods, kubectl describe pod <name>  
+    - kubectl logs <pod>, kubectl apply -f file.yaml  
+    - kubectl exec -it <pod> -- /bin/sh, kubectl delete pod <name>  
+
+12. *App Crashed & Can’t Enter Pod*  
+    - Check logs with kubectl logs --previous (if pod restarted).  
+    - Use kubectl describe pod to identify crashes (e.g., OOM errors).  
+    - Verify resource limits and image integrity.  
+
+13. *Project Pipeline*  
+    Example:  
+    - Code → Git → Jenkins (build/test) → Docker image → Push to ECR → Terraform/Helm deploy → Kubernetes cluster → Monitoring via Prometheus.  
+
+14. *Production Deployment Experience*  
+    If yes: "I’ve managed deployments using canary releases and rollback strategies."  
+    If no: "I’ve worked in staging environments but understand production deployment workflows."  
+
+15. *Production Deployment Frequency*  
+    Example: "We deploy weekly via CI/CD pipelines, aligned with sprint cycles."
+[19:05, 22/2/2025] Shubham Patil: Infosys interview questions 
+Round 1
+1.Introduce yourself 
+2.git commands used in day to day activities
+3.write sample docker file
+4 write sample terraform resource file
+5.Difference between git rebase and git merge
+6.difference between cmd and entry point 
+7.explain about Prometheus and grafana
+8.what will be your approach if pod.yaml failed
+9.explain about blue green deployment strategy 
+10.explain kubernets architecture 
+11.commands used in kubernets 
+12.if application which you are trying to deploy with kubernets got crashed and you are not able to enter into pod what will be your approach 
+13.explain about your project pipeline
+14.have you worked on production deployment activity ?
+15.how frequently do we deploy to production in your current project

@@ -1,0 +1,25 @@
+Write a dockerfile, explain components of it.
+Explain networking of docker.
+Difference between Entrypoint and cmd
+How we can reduce the size of dockerfile?
+Linux basics
+Explain architecture of any recent project. 
+What best ci and cr practices do you follow?
+Troubleshooting scenarios for eks environment.
+How you can deploy tier3 architecture?
+Write a script or explain the flow to find processes which are consuming higher cpu and ram consumption.
+Why do we prefer NLB and on which circumstances alb is preferred.
+How you can deploy nlb and alb over eks?
+Terraform workspaces, logic, statefile management.
+
+
+#!/bin/bash
+
+echo "=== Top 5 CPU Consuming Processes ==="
+ps aux --sort=-%cpu | head -n 6
+
+echo ""
+
+echo "=== Top 5 Memory Consuming Processes ==="
+ps aux --sort=-%mem | head -n 6
+

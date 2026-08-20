@@ -1,0 +1,145 @@
+1. 10.0.0.0 - It belongs to which class?
+Answer: 10.0.0.0 belongs to Class A.
+
+2. 10.0.0.30/24 - What is the range of IPs will you get?
+Answer: The subnet mask /24 means 255.255.255.0, so the range of usable IPs is from 10.0.0.1 to 10.0.0.254. The network address is 10.0.0.0, and the broadcast address is 10.0.0.255.
+
+3. What are the different IP classes available?
+Answer: There are five IP address classes:
+   - Class A: 1.0.0.0 to 126.255.255.255 (supports large networks)
+   - Class B: 128.0.0.0 to 191.255.255.255 (supports medium-sized networks)
+   - Class C: 192.0.0.0 to 223.255.255.255 (supports small networks)
+   - Class D: 224.0.0.0 to 239.255.255.255 (used for multicast)
+   - Class E: 240.0.0.0 to 255.255.255.255 (reserved for future use or research)
+
+4. What is VPC?
+Answer: VPC (Virtual Private Cloud) is a logically isolated network in AWS where you can launch AWS resources such as EC2 instances. It allows users to configure subnets, route tables, security groups, and NACLs.
+
+5. How can we evaluate whether a subnet is public or private?
+Answer: A subnet is considered public if it has a route to the internet gateway; otherwise, it is private.
+
+6. What is the layer of HTTP protocol?
+Answer: HTTP operates at the Application Layer (Layer 7) of the OSI model.
+
+7. What is the port number for HTTP, HTTPS, SMTP, and MySQL?
+Answer:
+   - HTTP: 80
+   - HTTPS: 443
+   - SMTP: 25, 465, 587
+   - MySQL: 3306
+
+8. What is a Load Balancer?
+Answer: A Load Balancer distributes incoming network traffic across multiple servers to ensure no single server is overwhelmed, improving availability and reliability.
+
+9. What is the Loopback IP Range?
+Answer: The loopback IP range is 127.0.0.0/8, commonly used for internal testing and communication within the host.
+
+10. How will you block localhost IP in AWS?
+Answer: By using NACLs or Security Groups to deny inbound and outbound traffic from 127.0.0.1.
+
+11. What is NACL?
+Answer: NACL (Network Access Control List) is a stateless firewall at the subnet level that controls inbound and outbound traffic based on rules.
+
+12. What is an Availability Zone?
+Answer: An Availability Zone is a physically isolated data center within an AWS region that provides high availability by hosting redundant resources.
+
+13. How many Availability Zones are there in Asia Pacific?
+Answer: The number of AZs varies by AWS region. For example, Mumbai (ap-south-1) has three Availability Zones.
+
+14. How to get kernel info?
+Answer: Use the command `uname -r`.
+
+15. How to get a flavor of installed OS?
+Answer: Use the command `cat /etc/os-release` or `lsb_release -a`.
+
+16. How to change file permissions?
+Answer: Use the `chmod` command, e.g., `chmod 755 filename`.
+
+17. How to change ownership of a file?
+Answer: Use the `chown` command, e.g., `chown user:group filename`.
+
+18. What is the head command?
+Answer: The `head` command is used to display the first 10 lines of a file.
+
+19. What are the default permissions for a directory and file when they are created?
+Answer: Directories: 755, Files: 644 (depends on `umask` value).
+
+20. How to get the running processes?
+Answer: Use the `ps aux` or `top` command.
+
+21. How to get what are the ports open in the current system?
+Answer: Use `netstat -tulnp` or `ss -tulnp`.
+
+22. What are stages in Git?
+Answer: Git has three stages: Working Directory, Staging Area, and Repository.
+
+23. What is a local repo?
+Answer: A local repository is a Git repository stored on the local machine.
+
+24. What is the difference between git fetch and git pull?
+Answer: `git fetch` downloads changes but doesn’t merge, whereas `git pull` downloads and merges changes.
+
+25. Explain Gitflow branching strategy?
+Answer: Gitflow uses branches like `main`, `develop`, `feature`, `release`, and `hotfix` for structured development.
+
+26. What are policies in AWS?
+Answer: AWS policies define permissions for IAM users, groups, and roles using JSON-based policy documents.
+
+27. What is role assumption in AWS IAM?
+Answer: Role assumption allows users or AWS services to temporarily take on permissions associated with an IAM role.
+
+28. What are the different types of EBS Storage?
+Answer: General Purpose SSD (gp2, gp3), Provisioned IOPS SSD (io1, io2), Throughput Optimized HDD (st1), Cold HDD (sc1).
+
+29. How to connect an EBS Volume to 2 different EC2 machines?
+Answer: Attach an EBS volume to one instance at a time or use EFS for shared access.
+
+30. What error do you get when trying to attach the same EBS Volume to two EC2 Machines?
+Answer: `Volume is already attached to another instance`
+
+31. What is the statefile in Terraform?
+Answer: The Terraform state file (`terraform.tfstate`) keeps track of resource mappings and configurations.
+
+32. What are the meta arguments in Terraform?
+Answer: Meta arguments like `depends_on`, `count`, and `for_each` control resource behavior.
+
+33. What happens if the statefile is deleted in Terraform?
+Answer: Terraform loses track of resources and may try to recreate them.
+
+34. What is a Pod in Kubernetes?
+Answer: A Pod is the smallest deployable unit in Kubernetes that encapsulates one or more containers.
+
+35. What are labels and selectors?
+Answer: Labels are key-value pairs attached to resources, and selectors query resources based on labels.
+
+36. Write a YAML for creating a Pod?
+Answer:
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+spec:
+  containers:
+    - name: mycontainer
+      image: nginx
+```
+
+37. How will you place a container in a Pod?
+Answer: Define it in the Pod specification under `spec.containers`.
+
+38. What is Resource Requests and Limits?
+Answer: Requests define minimum resources, while Limits cap maximum usage.
+
+39. Explain CrashloopBackOff error?
+Answer: It occurs when a container keeps restarting due to failures.
+
+40. How will you troubleshoot CrashloopBackOff Errors?
+Answer: Check logs using `kubectl logs` and describe the pod using `kubectl describe pod <pod-name>`.
+
+41. My Terraform configuration files are stored in a GitHub repo. I need to provide on-demand infra for my development team using a CICD pipeline. So, can you explain the complete process for this?
+Answer: Use GitHub Actions, Jenkins, or Terraform Cloud to automate `terraform init`, `terraform plan`, and `terraform apply`.
+
+42. 10.0.0.30/24 - How to create Subnets with this CIDR range?
+Answer: Divide into smaller subnets, e.g., `10.0.0.0/26`, `10.0.0.64/26`, etc.
+

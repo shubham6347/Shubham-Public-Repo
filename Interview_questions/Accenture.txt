@@ -1,0 +1,12 @@
+Accenture 1st round:
+1.Tell me about yourself & day to day activities.
+2. Write a terraform script to create 5 VMs
+3. Which branching strategy you have used in your current project?
+4. Write Sample Docker file & explain 
+5. Difference between cmd& entrypoint
+6. Can you integrate terraform in docker if yes, how can you write docker file for this?
+7. Docker can be used only for Linux or windows? How they differ?
+8. K8s architecture 
+   9. Write Bash script for remote backup of files
+10. Git cmnds which you have used till now & difference between git fetch & git pull
+11.some scenario questions on k8s, jenkins

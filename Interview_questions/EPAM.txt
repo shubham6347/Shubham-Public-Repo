@@ -1,0 +1,165 @@
+**Interview Questions and Answers**
+
+1. **What are AWS organizations and how do you manage them?**  
+   AWS Organizations is a service for managing multiple AWS accounts centrally. It helps with consolidated billing, service control policies (SCPs), and automated account creation. You manage AWS Organizations using the AWS Management Console, AWS CLI, or AWS SDKs.
+
+2. **What is the role and IAM user difference?**  
+   - IAM User: A specific entity with long-term credentials to interact with AWS resources.
+   - IAM Role: A temporary identity assigned to users or services to grant permissions without long-term credentials.
+
+3. **What is the assumed role?**  
+   Assumed roles allow users or services to temporarily gain permissions using AWS Security Token Service (STS). Users assume roles using the `sts:AssumeRole` API.
+
+4. **How do you connect one AWS account to another account?**  
+   You can connect AWS accounts using cross-account IAM roles, AWS Organizations, AWS Transit Gateway, or VPC peering.
+
+5. **What are permission boundaries?**  
+   Permission boundaries are policies that limit the maximum permissions an IAM entity can have.
+
+6. **What are policies in AWS?**  
+   Policies are JSON documents defining permissions for IAM users, groups, and roles.
+
+7. **What is the difference between inline and managed policies?**  
+   - Inline policies are directly attached to a single IAM entity.
+   - Managed policies are reusable policies that can be attached to multiple entities.
+
+8. **What is the difference between EBS, S3, and EFS storage classes?**  
+   - **EBS**: Block storage for EC2 instances.
+   - **S3**: Object storage for unstructured data.
+   - **EFS**: Scalable file storage for multiple EC2 instances.
+
+9. **Can we attach a single ELB to multiple instances at a time?**  
+   Yes, an ELB can distribute traffic to multiple instances.
+
+10. **How is S3 highly available?**  
+    S3 stores data across multiple Availability Zones (AZs) for durability and availability.
+
+11. **What is CORS in S3?**  
+    Cross-Origin Resource Sharing (CORS) allows access to S3 resources from different origins.
+
+12. **What is AMI and Target Group?**  
+    - **AMI**: Amazon Machine Image for EC2 instances.
+    - **Target Group**: A set of EC2 instances used by a Load Balancer.
+
+13. **What is a Load Balancer and Auto Scaling Group?**  
+    - **Load Balancer**: Distributes traffic across multiple instances.
+    - **Auto Scaling Group**: Automatically scales EC2 instances.
+
+14. **Difference between AMI and snapshots?**  
+    AMI includes OS configurations, whereas snapshots are backups of EBS volumes.
+
+15. **What is 755 file permission?**  
+    It gives the owner full permissions and read/execute access to others.
+
+16. **How do you change file permissions?**  
+    Using the `chmod` command (e.g., `chmod 755 filename`).
+
+17. **How do you change ownership of a file?**  
+    Using `chown` (e.g., `chown user:group filename`).
+
+18. **How do you secure an application?**  
+    By using IAM roles, security groups, encryption, and network segmentation.
+
+19. **Which language does Terraform use?**  
+    HashiCorp Configuration Language (HCL).
+
+20. **What is the Terraform lifecycle?**  
+    Includes `terraform init`, `plan`, `apply`, and `destroy` stages.
+
+21. **What is Terraform backend and how do you secure it?**  
+    Backends store Terraform state. Secure it using encryption and AWS S3 with DynamoDB locking.
+
+22. **How does one configuration connect to another in Terraform?**  
+    By using `terraform_remote_state` or module outputs.
+
+23. **What is taint in Terraform?**  
+    `terraform taint` forces resource recreation.
+
+24. **Difference between count and for_each?**  
+    - `count` is for identical resources.
+    - `for_each` is for mapping keys to resources.
+
+25. **How do you check mounted volumes?**  
+    Using `df -h` or `mount` commands.
+
+26. **How do you copy files from one instance to another?**  
+    Using `scp` or `rsync` commands.
+
+27. **How do you recover a lost SSH key?**  
+    By attaching the root volume to another instance and creating a new key pair.
+
+28. **Difference between NACL and Security Group?**  
+    - NACL: Stateless, applies at the subnet level.
+    - Security Group: Stateful, applies at the instance level.
+
+29. **What is ingress and how to configure it?**  
+    Ingress controls incoming traffic and is configured via security groups and NACLs.
+
+30. **What is a pod and a node?**  
+    - **Pod**: Smallest deployable unit in Kubernetes.
+    - **Node**: A worker machine running pods.
+
+31. **Can we deploy multiple containers in a single pod?**  
+    Yes, using multi-container pods.
+
+32. **What is a service account?**  
+    An identity for processes inside pods.
+
+33. **What is a service in Kubernetes and types of services?**  
+    A way to expose applications. Types: ClusterIP, NodePort, LoadBalancer, ExternalName.
+
+34. **What is taint, toleration, affinity, and anti-affinity?**  
+    - Taints and tolerations prevent unwanted pod scheduling.
+    - Affinity and anti-affinity define pod placement rules.
+
+35. **What is a Fargate profile?**  
+    A configuration to run pods on AWS Fargate.
+
+36. **How do you set up a highly available application with disaster recovery?**  
+    Using multi-AZ deployments, backups, and failover mechanisms.
+
+37. **What are AWS regions and availability zones?**  
+    - **Region**: A geographical area.
+    - **Availability Zone**: A data center within a region.
+
+38. **What are awk, sed, and find commands used for?**  
+    - `awk`: Text processing.
+    - `sed`: Stream editing.
+    - `find`: File search.
+
+39. **How do you kill a process?**  
+    Using `kill` or `pkill` commands.
+
+40. **How do you check route tables using CLI?**  
+    Using `aws ec2 describe-route-tables`.
+
+41. **Can we rename a file in an S3 bucket?**  
+    No, we copy and delete instead.
+
+42. **What are deployment strategies in Kubernetes?**  
+    Rolling update, blue-green, canary.
+
+43. **Can we monitor an application outside AWS using CloudWatch?**  
+    Yes, using CloudWatch Agent.
+
+44. **How do you manage secrets in Terraform?**  
+    Using AWS Secrets Manager or Vault.
+
+45. **How do you check all open files in Linux?**  
+    Using `lsof`.
+
+46. **What is a data module in Terraform?**  
+    It fetches existing resources.
+
+47. **What is CrashLoopBackOff?**  
+    A pod restart failure state.
+
+48. **How do you delete Terraform resources?**  
+    Using `terraform destroy`.
+
+49. **What is a CNAME in Route 53?**  
+    A DNS record pointing to another domain.
+
+50. **How do you connect EC2 with S3?**  
+    Using IAM roles and the AWS CLI.
+

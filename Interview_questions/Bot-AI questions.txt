@@ -1,0 +1,12 @@
+How do you do rollback in your deployment
+How do you trobubleshoot if you get high error rates in production suddently 
+how do you maintain high avialability
+What is shell alias 
+Create S3 bucket and with versining enabled and bucket should be private by deafult with terraform
+Why do you run multiple containers inside single POD
+Why does kubernetes is best instead of standalone docker containers
+What is PIP in python
+
+Write a code below:
+
+Given a single line containing a comma-separated list of integers, write a program that determines and reports the largest and smallest values present. The input will always contain at least one integer and may include negative values. Output the results on two lines in the exact format: "Max: X" and "Min: Y". Do not print any extra characters or lines.
